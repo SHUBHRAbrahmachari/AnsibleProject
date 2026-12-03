@@ -1,0 +1,12 @@
+---
+
+- name: delete an existing file
+  hosts: server
+  become: true
+
+  tasks:
+    - name: delete alien.txt file from the managed node
+      ansible.builtin.file:
+        path: /home/ubuntu/alien.txt
+        state: absent
+...
