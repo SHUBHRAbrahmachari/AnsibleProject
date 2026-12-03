@@ -1,0 +1,24 @@
+---
+
+- name: install nginx
+  hosts: server
+  become: true
+
+  tasks:
+    - name: download nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+- name: auto-boot nginx on startup and run
+  hosts: server
+  become: true
+
+  tasks:
+    - name: enable nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+...

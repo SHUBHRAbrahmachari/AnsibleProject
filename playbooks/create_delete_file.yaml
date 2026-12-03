@@ -1,0 +1,16 @@
+---
+
+- name: create & delete file named alien.txt
+  hosts: server
+  become: true
+  tasks:
+    - name: create a file named alien.txt
+      ansible.builtin.file:
+        path: /home/ubuntu/alien.txt
+        state: touch
+
+    - name: delete a file named alien.txt
+      ansible.builtin.file:
+        path: /home/ubuntu/alien.txt
+        state: absent
+...
