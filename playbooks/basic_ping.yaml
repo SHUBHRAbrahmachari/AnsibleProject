@@ -1,0 +1,9 @@
+---
+
+- name: basic playbook
+  hosts: all
+  tasks:
+    - name: test connectivity with the managed nodes
+      ansible.builtin.ping:
+      
+...
