@@ -1,0 +1,12 @@
+---
+
+- name: add a new file on server
+  hosts: server
+  become: true
+
+  tasks:
+    - name: create a file alien.txt on the server
+      ansible.builtin.file:
+        path: /home/ubuntu/alien.txt
+        state: touch
+...
