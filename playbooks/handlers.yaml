@@ -1,6 +1,6 @@
 ---
 
-- name: Play 1
+- name: installing and running nginx server with custom homepage
   hosts: all
   become: true
 
@@ -17,7 +17,9 @@
         name: "{{ package_name }}"
         state: "{{ package_existence_state }}"
 
-      notify: update home page
+      notify: 
+        - update home page
+        - start nginx server
 
   handlers:
     - name: update home page
