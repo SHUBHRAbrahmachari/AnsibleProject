@@ -1,0 +1,21 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - ap-south-1
+
+profile: terraform-learning
+
+filters:
+  instance-state-name: running
+  "tag:Project": DevOps
+
+hostname:
+  - tag: Name
+
+keyed_groups:
+  - key: ec2_tags.Group
+    prefix: group
+    separator: "_"
+
+compose:
+  ansible_host: public_dns_name
