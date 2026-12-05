@@ -1,0 +1,35 @@
+---
+
+- name: Play 1
+  hosts: all
+  become: true
+
+  vars_files:
+    - vars.yaml
+
+  tasks:
+    - name: update package manager
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: install nginx
+      ansible.builtin.apt:
+        name: "{{ package_name }}"
+        state: "{{ package_existence_state }}"
+
+      notify: update home page
+
+  handlers:
+    - name: update home page
+      ansible.builtin.copy:
+        src: index.html
+        dest: /var/www/html/index.html
+      
+      notify: start nginx server
+
+    - name: start nginx server
+      ansible.builtin.service:
+        name: "{{ package_name }}"
+        state: "{{ package_running_state }}"
+        enabled: yes
+...

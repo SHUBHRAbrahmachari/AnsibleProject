@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aziova — Engineered Beyond Tomorrow</title>
+<meta name="description" content="Aziova: electric performance vehicles engineered beyond tomorrow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b; --bg-soft:#0c0e14; --surface:#12151d; --surface-2:#1b1f2b;
+  --line:#242836; --text:#f4f6f9; --dim:#98a0b2;
+  --accent:#1ee3ff; --accent-2:#8b5cf6; --accent-3:#ffd166;
+  --radius:20px; --font-d:'Orbitron',Arial,sans-serif; --font-b:'Inter',system-ui,sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,8,11,.85);}
+::selection{background:var(--accent);color:#04050a;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface-2);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+img,svg{max-width:100%;display:block;}
+a{color:inherit;}
+.container{max-width:1180px;margin:0 auto;padding:0 28px;}
+.eyebrow{font-family:var(--font-d);font-size:.72rem;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;}
+h1,h2,h3{font-family:var(--font-d);font-weight:800;line-height:1.08;letter-spacing:-.01em;}
+p{color:var(--dim);line-height:1.7;}
+
+/* ---- Nav ---- */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;border-bottom:1px solid transparent;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;}
+.nav.scrolled{background:rgba(7,8,11,.78);backdrop-filter:blur(18px);border-color:var(--line);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1180px;margin:0 auto;}
+.logo{font-family:var(--font-d);font-weight:800;font-size:1.3rem;letter-spacing:.08em;text-decoration:none;color:var(--text);}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--dim);font-weight:500;font-size:.92rem;position:relative;transition:color .3s;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:width .35s ease;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px;}
+.burger span{width:22px;height:2px;background:var(--text);transition:.3s;}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;cursor:pointer;border:none;transition:transform .35s ease,box-shadow .35s ease,border-color .35s,color .35s;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04050a;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px -8px rgba(30,227,255,.5);}
+.btn-outline{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+/* ---- Hero ---- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 80px;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.5;animation:float 15s ease-in-out infinite;}
+.blob-1{width:440px;height:440px;background:var(--accent);top:-140px;left:-120px;}
+.blob-2{width:420px;height:420px;background:var(--accent-2);bottom:-160px;right:-100px;animation-delay:-7s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-30px) scale(1.12);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.hero-content{position:relative;z-index:2;max-width:820px;}
+.hero-content>*{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) backwards;}
+.hero-content .eyebrow{animation-delay:.1s;}
+.hero-content h1{font-size:clamp(2.6rem,6.5vw,5.2rem);margin:18px 0;}
+.hero-content h1 span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-content h1{animation-delay:.25s;}
+.hero-sub{font-size:1.08rem;max-width:600px;margin:0 auto 34px;animation-delay:.4s;}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation-delay:.55s;}
+.car-line{position:relative;z-index:2;width:min(680px,90vw);margin-top:60px;color:var(--accent);}
+.car-line path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 2.6s cubic-bezier(.16,.84,.44,1) .5s forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim);font-size:.72rem;letter-spacing:.2em;z-index:2;}
+.scroll-cue .dot-track{width:22px;height:36px;border:1px solid var(--line);border-radius:12px;position:relative;}
+.scroll-cue .dot-track span{position:absolute;top:6px;left:50%;width:4px;height:8px;background:var(--accent);border-radius:3px;transform:translateX(-50%);animation:scrollDot 1.8s ease infinite;}
+@keyframes scrollDot{0%{opacity:1;top:6px;}70%{opacity:0;top:20px;}100%{opacity:0;top:6px;}}
+
+/* ---- Marquee ---- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-soft);padding:16px 0;}
+.marquee-track{display:flex;width:max-content;animation:scrollX 24s linear infinite;}
+.marquee-track span{white-space:nowrap;padding-right:48px;font-family:var(--font-d);font-size:.82rem;letter-spacing:.14em;color:var(--dim);}
+@keyframes scrollX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---- Reveal ---- */
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+
+/* ---- Sections ---- */
+section{padding:110px 0;}
+.head{text-align:center;max-width:620px;margin:0 auto 60px;}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:14px;}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.stat{background:var(--bg-soft);padding:44px 20px;text-align:center;}
+.stat-num{font-family:var(--font-d);font-size:clamp(2rem,4.6vw,2.9rem);font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-label{color:var(--dim);margin-top:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;}
+
+/* Models */
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.model-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s;}
+.model-card:hover{transform:translateY(-12px);border-color:var(--accent);box-shadow:0 24px 50px -20px rgba(30,227,255,.35);}
+.model-car{width:100%;height:auto;margin-bottom:22px;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.model-card:hover .model-car{transform:scale(1.06) translateX(3px);}
+.model-card h3{font-size:1.25rem;}
+.model-card .price{color:var(--accent);font-weight:700;margin:14px 0 4px;font-size:.95rem;}
+.explore{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;margin-top:18px;font-size:.92rem;}
+.explore svg{width:16px;transition:transform .35s ease;}
+.explore:hover svg{transform:translateX(6px);}
+.c1{color:var(--accent);} .c2{color:var(--accent-2);} .c3{color:var(--accent-3);}
+
+/* Innovation */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.feat{display:flex;flex-direction:column;gap:14px;}
+.feat-icon{width:54px;height:54px;border-radius:16px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--accent);transition:transform .4s ease,background .4s ease;}
+.feat:hover .feat-icon{transform:rotate(-8deg) scale(1.08);background:var(--surface);}
+.feat h3{font-size:1.05rem;}
+.feat p{font-size:.92rem;}
+
+/* Experience */
+.experience{background:linear-gradient(160deg,var(--bg-soft),var(--bg) 60%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;}
+.experience blockquote{font-family:var(--font-d);font-size:clamp(1.4rem,3.4vw,2.2rem);max-width:820px;margin:0 auto 20px;color:var(--text);font-weight:700;line-height:1.3;}
+.experience cite{color:var(--accent);font-style:normal;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;}
+
+/* CTA */
+.cta{text-align:center;}
+.cta h2{font-size:clamp(1.9rem,4.4vw,2.8rem);margin-bottom:16px;}
+.cta-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+.cta-form input{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:14px 20px;border-radius:999px;min-width:280px;font-size:.95rem;}
+.cta-form input:focus{outline:none;border-color:var(--accent);}
+.thanks{color:var(--accent);font-weight:600;}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:70px 0 30px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;margin-bottom:50px;}
+footer h4{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:16px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+footer a{text-decoration:none;color:var(--dim);font-size:.92rem;transition:color .3s;}
+footer a:hover{color:var(--accent);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid var(--line);padding-top:26px;color:var(--dim);font-size:.82rem;}
+.socials{display:flex;gap:12px;}
+.socials a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s,transform .3s;}
+.socials a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+
+@media(max-width:880px){
+  .nav-links,.nav-right .btn{display:none;}
+  .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(7,8,11,.96);backdrop-filter:blur(18px);padding:22px 28px;gap:20px;border-bottom:1px solid var(--line);}
+  .burger{display:flex;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .models-grid,.feat-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">AZI<span>OVA</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#models">Models</a>
+      <a href="#innovation">Innovation</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-outline">Reserve Now</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-content">
+    <p class="eyebrow">THE NEXT ERA OF DRIVING</p>
+    <h1>ENGINEERED<br><span>BEYOND</span> TOMORROW</h1>
+    <p class="hero-sub">Aziova fuses hyper-efficient electric propulsion with sculpted aerodynamic artistry — built for those who refuse to follow a road already drawn.</p>
+    <div class="hero-actions">
+      <a href="#models" class="btn btn-primary">Explore Models</a>
+      <a href="#experience" class="btn btn-outline">Discover the Film ▶</a>
+    </div>
+  </div>
+  <svg class="car-line" viewBox="0 0 600 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18,148 L52,148 C58,112 92,86 138,86 L208,86 C228,56 272,44 316,50 L406,64 C448,70 482,87 514,108 L556,120 C570,124 580,134 580,148 L558,148 L206,148 L118,148 Z"/>
+    <path d="M162,86 L178,116"/>
+    <path d="M332,52 L352,98"/>
+    <circle cx="140" cy="148" r="30" fill="#07080b"/>
+    <circle cx="140" cy="148" r="10"/>
+    <circle cx="500" cy="148" r="30" fill="#07080b"/>
+    <circle cx="500" cy="148" r="10"/>
+  </svg>
+  <div class="scroll-cue"><div class="dot-track"><span></span></div>SCROLL</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>ZERO EMISSIONS &bull; ZERO COMPROMISE &bull; AI CO-PILOT &bull; SOLID-STATE BATTERY &bull; AERO-MORPH CHASSIS &bull; QUANTUM SOUND &bull; </span>
+    <span aria-hidden="true">ZERO EMISSIONS &bull; ZERO COMPROMISE &bull; AI CO-PILOT &bull; SOLID-STATE BATTERY &bull; AERO-MORPH CHASSIS &bull; QUANTUM SOUND &bull; </span>
+  </div>
+</div>
+
+<section id="stats">
+  <div class="container reveal">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" data-target="412" data-suffix=" mi">0</div><div class="stat-label">Range</div></div>
+      <div class="stat"><div class="stat-num" data-target="1050" data-suffix=" hp">0</div><div class="stat-label">Power</div></div>
+      <div class="stat"><div class="stat-num" data-target="217" data-suffix=" mph">0</div><div class="stat-label">Top Speed</div></div>
+      <div class="stat"><div class="stat-num" data-target="18" data-suffix=" min">0</div><div class="stat-label">Fast Charge 10–80%</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="container">
+    <div class="head reveal">
+      <p class="eyebrow">THE LINEUP</p>
+      <h2>Three Shapes of Tomorrow</h2>
+    </div>
+    <div class="models-grid">
+      <div class="model-card reveal c1">
+        <svg class="model-car" viewBox="0 0 600 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18,148 L52,148 C58,112 92,86 138,86 L208,86 C228,56 272,44 316,50 L406,64 C448,70 482,87 514,108 L556,120 C570,124 580,134 580,148 L558,148 L206,148 L118,148 Z"/>
+          <circle cx="140" cy="148" r="30" fill="#12151d"/><circle cx="140" cy="148" r="10"/>
+          <circle cx="500" cy="148" r="30" fill="#12151d"/><circle cx="500" cy="148" r="10"/>
+        </svg>
+        <h3>Aziova Veloce</h3>
+        <p>Pure velocity, sculpted in carbon and light.</p>
+        <div class="price">From $89,900</div>
+        <a href="#" class="explore">Explore Veloce <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="model-card reveal c2">
+        <svg class="model-car" viewBox="0 0 600 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18,148 L52,148 C58,112 92,86 138,86 L208,86 C228,56 272,44 316,50 L406,64 C448,70 482,87 514,108 L556,120 C570,124 580,134 580,148 L558,148 L206,148 L118,148 Z"/>
+          <circle cx="140" cy="148" r="30" fill="#12151d"/><circle cx="140" cy="148" r="10"/>
+          <circle cx="500" cy="148" r="30" fill="#12151d"/><circle cx="500" cy="148" r="10"/>
+        </svg>
+        <h3>Aziova Aeron</h3>
+        <p>Grand touring, reimagined for silence and speed.</p>
+        <div class="price">From $104,500</div>
+        <a href="#" class="explore">Explore Aeron <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="model-card reveal c3">
+        <svg class="model-car" viewBox="0 0 600 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18,148 L52,148 C58,112 92,86 138,86 L208,86 C228,56 272,44 316,50 L406,64 C448,70 482,87 514,108 L556,120 C570,124 580,134 580,148 L558,148 L206,148 L118,148 Z"/>
+          <circle cx="140" cy="148" r="30" fill="#12151d"/><circle cx="140" cy="148" r="10"/>
+          <circle cx="500" cy="148" r="30" fill="#12151d"/><circle cx="500" cy="148" r="10"/>
+        </svg>
+        <h3>Aziova Nova</h3>
+        <p>The everyday electric, elevated.</p>
+        <div class="price">From $62,300</div>
+        <a href="#" class="explore">Explore Nova <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="innovation">
+  <div class="container">
+    <div class="head reveal">
+      <p class="eyebrow">INNOVATION</p>
+      <h2>Technology That Anticipates You</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.4"/><circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="6" r="1.6"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/><path d="M12 9.6V5M14.1 10.4l4.3-3.6M14.1 13.6l4.3 3.6M9.9 10.4L5.6 6.8M9.9 13.6l-4.3 3.6M12 14.4V19"/></svg></div>
+        <h3>AI Co-Pilot</h3>
+        <p>A neural driving partner that learns your habits and sharpens every mile.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M19 10v4"/><path d="M12 9l-3 4h3l-1 3 4-5h-3z" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Solid-State Core</h3>
+        <p>Ultra-dense battery architecture built for rapid, worry-free charging.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-2-5.2"/><path d="M3 13h15a3 3 0 1 1-2 5.2"/><path d="M3 18h8"/></svg></div>
+        <h3>Aero-Morph Body</h3>
+        <p>Panels that reshape in motion for drag, downforce, and cooling.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M22 12h-1"/></svg></div>
+        <h3>Quantum Sound</h3>
+        <p>Spatial audio tuned precisely to the geometry of every cabin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="container reveal">
+    <p class="eyebrow">THE EXPERIENCE</p>
+    <blockquote>"Every control, every curve, every glow of light — it anticipates you before you ask."</blockquote>
+    <cite>— Aziova Design Lab</cite>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <p class="eyebrow">RESERVE YOUR AZIOVA</p>
+    <h2>Be Among the First to Drive Tomorrow</h2>
+    <p style="max-width:460px;margin:0 auto;">Join the waitlist for early configuration access and founding owner pricing.</p>
+    <form class="cta-form" id="ctaForm">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-primary">Join Waitlist</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">AZI<span>OVA</span></a>
+        <p style="margin-top:14px;max-width:260px;">Engineered beyond tomorrow — electric performance, sculpted without compromise.</p>
+      </div>
+      <div><h4>Models</h4><ul><li><a href="#">Veloce</a></li><li><a href="#">Aeron</a></li><li><a href="#">Nova</a></li><li><a href="#">Compare</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Sustainability</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Contact</a></li><li><a href="#">Charging Network</a></li><li><a href="#">Service Centers</a></li><li><a href="#">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Aziova Motors. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h3l-7.5 8.6L22 22h-6.6l-5.2-6.8L4 22H1l8-9.2L2 2h6.8l4.7 6.2L18 2z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l6 3-6 3V9z" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});
+},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function countUp(el){
+  const target=+el.dataset.target, suffix=el.dataset.suffix||'', dur=1500, start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/dur,1);
+    el.textContent=Math.floor(p*target)+suffix;
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statIo=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){countUp(e.target);statIo.unobserve(e.target);}});
+},{threshold:.5});
+document.querySelectorAll('.stat-num').forEach(el=>statIo.observe(el));
+
+const form=document.getElementById('ctaForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  form.innerHTML='<p class="thanks">You\'re on the list — welcome to the future. 🚀</p>';
+});
+</script>
+</body>
+</html>
