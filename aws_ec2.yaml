@@ -18,7 +18,7 @@ filters:
 
 # Use EC2 instance IDs as Ansible inventory hostnames
 hostnames:
-  - instance-id
+  - tag:Name
 
 # Automatically create Ansible groups using the AWS Group tag
 keyed_groups:
