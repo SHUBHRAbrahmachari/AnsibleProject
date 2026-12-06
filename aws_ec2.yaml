@@ -1,20 +1,32 @@
+
+---
 plugin: amazon.aws.aws_ec2
 
+# AWS configuration
 regions:
   - ap-south-1
 
 profile: terraform-learning
 
+# Disable deprecated legacy tags variable
+use_deprecated_tags: false
+
+# Discover only running instances belonging to our project
 filters:
   instance-state-name: running
   "tag:Project": DevOps
 
+# Use EC2 instance IDs as Ansible inventory hostnames
 hostnames:
   - instance-id
 
+# Automatically create Ansible groups using the AWS Group tag
 keyed_groups:
   - key: ec2_tags.Group
+    prefix: ""
+    separator: ""
     leading_separator: false
 
+# Use the public DNS name for SSH connections
 compose:
   ansible_host: public_dns_name
