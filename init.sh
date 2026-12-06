@@ -2,7 +2,7 @@
 python3 -m venv ansible_venv
 
 # activate the virtual environment
-python3 -m venv ansible_venv
+source ./ansible_venv/bin/activate
 
 # install requirements if not already present
 pip3 install -r requirements.txt
