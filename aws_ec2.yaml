@@ -9,13 +9,12 @@ filters:
   instance-state-name: running
   "tag:Project": DevOps
 
-hostname:
-  - tag: Name
+hostnames:
+  - instance-id
 
 keyed_groups:
   - key: ec2_tags.Group
-    prefix: group
-    separator: "_"
+    leading_separator: false
 
 compose:
   ansible_host: public_dns_name
