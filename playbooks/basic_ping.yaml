@@ -1,7 +1,7 @@
 ---
 
 - name: ping all the admin servers
-  hosts: group_admin
+  hosts: admin
   become: true
 
   tasks:
@@ -9,7 +9,7 @@
       ansible.builtin.ping:
 
 - name: ping all the user servers
-  hosts: group_user
+  hosts: user
   become: true
 
   tasks:
